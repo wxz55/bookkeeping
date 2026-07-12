@@ -38,6 +38,16 @@ const api = {
   categories: {
     getAll: (): Promise<any[]> => ipcRenderer.invoke('categories:getAll'),
   },
+
+  /** 统计分析 */
+  stats: {
+    getCategorySummary: (startDate: string, endDate: string): Promise<any[]> =>
+      ipcRenderer.invoke('stats:getCategorySummary', startDate, endDate),
+    getMonthlySummary: (startDate: string, endDate: string): Promise<any[]> =>
+      ipcRenderer.invoke('stats:getMonthlySummary', startDate, endDate),
+    getDailySummary: (startDate: string, endDate: string): Promise<any[]> =>
+      ipcRenderer.invoke('stats:getDailySummary', startDate, endDate),
+  },
 }
 
 contextBridge.exposeInMainWorld('api', api)

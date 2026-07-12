@@ -10,6 +10,11 @@ import {
   getExpensesByMonth,
   getMonthTotal
 } from './database/expenses'
+import {
+  getCategorySummary,
+  getMonthlySummary,
+  getDailySummary
+} from './database/stats'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -46,6 +51,17 @@ function registerIpcHandlers(): void {
   ipcMain.handle('expenses:delete', (_event, id) => deleteExpense(id))
   ipcMain.handle('expenses:getByMonth', (_event, year, month) => getExpensesByMonth(year, month))
   ipcMain.handle('expenses:getMonthTotal', (_event, year, month) => getMonthTotal(year, month))
+
+  // 统计
+  ipcMain.handle('stats:getCategorySummary', (_event, startDate, endDate) =>
+    getCategorySummary(startDate, endDate)
+  )
+  ipcMain.handle('stats:getMonthlySummary', (_event, startDate, endDate) =>
+    getMonthlySummary(startDate, endDate)
+  )
+  ipcMain.handle('stats:getDailySummary', (_event, startDate, endDate) =>
+    getDailySummary(startDate, endDate)
+  )
 
   // 分类 — 暂时返回前端常量，后续会从数据库读取（支持自定义）
   ipcMain.handle('categories:getAll', () => {

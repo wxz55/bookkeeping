@@ -26,5 +26,10 @@ interface Window {
     categories: {
       getAll: () => Promise<any[]>
     }
+    stats: {
+      getCategorySummary: (startDate: string, endDate: string) => Promise<any[]>
+      getMonthlySummary: (startDate: string, endDate: string) => Promise<any[]>
+      getDailySummary: (startDate: string, endDate: string) => Promise<any[]>
+    }
   }
 }

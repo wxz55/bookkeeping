@@ -6,6 +6,7 @@ import AppLayout from './components/AppLayout'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
 import ExpenseList from './pages/ExpenseList'
+import Stats from './pages/Stats'
 import './styles/global.css'
 
 export default function App(): JSX.Element {
@@ -17,6 +18,7 @@ export default function App(): JSX.Element {
             <Route path="/" element={<Home />} />
             <Route path="/add" element={<AddExpense />} />
             <Route path="/list" element={<ExpenseList />} />
+            <Route path="/stats" element={<Stats />} />
           </Route>
         </Routes>
       </MemoryRouter>

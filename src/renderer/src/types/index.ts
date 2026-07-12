@@ -56,3 +56,22 @@ export interface RecurringExpense {
   enabled: boolean
   note?: string
 }
+
+/** 统计：分类汇总 */
+export interface CategorySummary {
+  category: string
+  total: number
+}
+
+/** 统计：月度汇总 */
+export interface MonthlySummary {
+  year: number
+  month: number
+  total: number
+}
+
+/** 统计：每日汇总 */
+export interface DailySummary {
+  date: string
+  total: number
+}
