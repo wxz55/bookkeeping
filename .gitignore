@@ -1,0 +1,15 @@
+# 依赖包（网上下载的，不需要存）
+node_modules/
+
+# 编译输出（临时生成的）
+out/
+dist/
+
+# 调试用的测试文件
+test-electron*.js
+test-cross-env.js
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+*.log

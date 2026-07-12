@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"d:\\\\code demo\\\\记账app\\\\docs\\\\superpowers\\\\specs\")",
+      "Bash(npm create *)",
+      "Bash(dir \"d:\\\\code demo\\\\记账app\\\\node_modules\" /b)",
+      "Bash(ls \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\better-sqlite3\\\\\\\\build\\\\\\\\Release\\\\\\\\\")",
+      "Bash(node -e \"const b = require\\('better-sqlite3'\\); console.log\\('better-sqlite3 加载成功!'\\); const db = new b\\(':memory:'\\); console.log\\('内存数据库创建成功!'\\); db.close\\(\\);\")",
+      "Bash(npm run *)",
+      "Bash(npm list *)",
+      "Bash(cd \"d:\\\\\\\\code demo\\\\\\\\记账app\")",
+      "Bash(rm -rf node_modules/electron)",
+      "Bash(ls -la \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\electron\\\\\\\\dist\\\\\\\\\")",
+      "Bash(mv \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\electron\\\\\\\\dist\\\\\\\\electron-v43.1.0-win32-x64\\\\\\\\\"* \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\electron\\\\\\\\dist\\\\\\\\\")",
+      "Bash(rmdir \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\electron\\\\\\\\dist\\\\\\\\electron-v43.1.0-win32-x64\")",
+      "Bash(ls \"d:\\\\\\\\code demo\\\\\\\\记账app\\\\\\\\node_modules\\\\\\\\electron\\\\\\\\dist\\\\\\\\\")",
+      "Bash(mv electron-v43.1.0-win32-x64/* .)",
+      "Bash(rmdir electron-v43.1.0-win32-x64)",
+      "Bash(\"d:/code demo/记账app/node_modules/electron/dist/electron.exe\" --version)",
+      "Bash(cat \"C:\\\\\\\\Users\\\\\\\\22801\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\claude\\\\\\\\d--code-demo---app\\\\\\\\026cf15e-e153-4fe0-80ad-a0488d33f9fc\\\\\\\\tasks\\\\\\\\bf5vxowvo.output\")",
+      "Bash(echo \"electron.exe\" > \"d:/code demo/记账app/node_modules/electron/path.txt\" && cat \"d:/code demo/记账app/node_modules/electron/path.txt\")",
+      "Bash(printf \"electron.exe\" > \"d:/code demo/记账app/node_modules/electron/path.txt\" && cat -A \"d:/code demo/记账app/node_modules/electron/path.txt\")",
+      "Bash(timeout 5 \"D:/code demo/记账app/node_modules/electron/dist/electron.exe\")",
+      "Bash(unset ELECTRON_RUN_AS_NODE)",
+      "Bash(\"D:/code demo/记账app/node_modules/electron/dist/electron.exe\" test-electron7.js)",
+      "Read(//c/Users/22801/**)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(echo \"USER: $USER\" && echo \"HOME: $HOME\" && ls ~/.bashrc ~/.bash_profile ~/.profile 2>&1)",
+      "Bash(powershell.exe -Command \"[Environment]::GetEnvironmentVariable\\('ELECTRON_RUN_AS_NODE', 'User'\\)\")",
+      "Bash(powershell.exe -Command \"[Environment]::GetEnvironmentVariable\\('ELECTRON_RUN_AS_NODE', 'Machine'\\)\")",
+      "Bash(grep -n \"ELECTRON\" ~/.bashrc ~/.bash_profile 2>/dev/null || echo \"Not found in profiles\")",
+      "Bash(set)",
+      "Bash(npx cross-env *)",
+      "Bash(grep -r \"ELECTRON_RUN_AS_NODE\" \"C:/Users/22801/.claude/\" 2>/dev/null | head -10)",
+      "Read(//c/Users/22801/.claude/**)",
+      "Bash(node -e \"console.log\\('Electron Node version:', process.versions.modules\\)\")",
+      "Bash(\"d:/code demo/记账app/node_modules/electron/dist/electron.exe\" -e \"console.log\\('NODE_MODULE_VERSION:', process.versions.modules\\)\")"
+    ],
+    "additionalDirectories": [
+      "d:\\code demo\\记账app\\docs\\superpowers",
+      "d:\\code demo\\记账app\\node_modules\\electron"
+    ]
+  }
+}

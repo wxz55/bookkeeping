@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where cl.exe)",
+      "Bash(where gcc *)",
+      "Bash(where g++)",
+      "Bash(gh auth *)",
+      "Bash(curl -s \"https://api.github.com/repos/WiseLibs/better-sqlite3/releases/tags/v12.11.1\")",
+      "Bash(ELECTRON_RUN_AS_NODE=1 \"./node_modules/electron/dist/electron.exe\" -e \"console.log\\('Electron:', process.versions.electron || 'N/A'\\); console.log\\('Node:', process.versions.node\\); console.log\\('Modules:', process.versions.modules\\)\")",
+      "Bash(ELECTRON_RUN_AS_NODE=1 \"./node_modules/electron/dist/electron.exe\" -e \"const bsql = require\\('./node_modules/better-sqlite3'\\); const db = new bsql\\('./node_modules/.test.db'\\); db.exec\\('CREATE TABLE IF NOT EXISTS test \\(id INTEGER PRIMARY KEY, name TEXT\\)'\\); db.prepare\\('INSERT INTO test \\(name\\) VALUES \\(?\\)'\\).run\\('hello'\\); const row = db.prepare\\('SELECT * FROM test'\\).get\\(\\); console.log\\('SQLite OK:', JSON.stringify\\(row\\)\\); db.close\\(\\); require\\('fs'\\).unlinkSync\\('./node_modules/.test.db'\\);\")",
+      "Bash(node scripts/dev.js)",
+      "Bash(git add *)"
+    ]
+  }
+}
