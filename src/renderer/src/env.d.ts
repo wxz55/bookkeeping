@@ -37,5 +37,14 @@ interface Window {
       getAll: () => Promise<any[]>
       getDefault: () => Promise<number | null>
     }
+    recurring: {
+      getAll: () => Promise<any[]>
+      getById: (id: number) => Promise<any>
+      add: (data: any) => Promise<number>
+      update: (id: number, data: any) => Promise<void>
+      delete: (id: number) => Promise<void>
+      toggle: (id: number, enabled: boolean) => Promise<void>
+      nextDueDate: (rec: any) => Promise<string | null>
+    }
   }
 }

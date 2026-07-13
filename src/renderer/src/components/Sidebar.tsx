@@ -19,7 +19,7 @@ const menuItems = [
   { key: '/stats', icon: <PieChartOutlined />, label: '统计分析' },
   { key: '/calendar', icon: <CalendarOutlined />, label: '消费日历' },
   { key: '/budget', icon: <DollarOutlined />, label: '预算管理' },
-  { key: '/recurring', icon: <SyncOutlined />, label: '周期账单', disabled: true },
+  { key: '/recurring', icon: <SyncOutlined />, label: '周期账单' },
   { key: '/settings', icon: <SettingOutlined />, label: '设置', disabled: true }
 ]
 

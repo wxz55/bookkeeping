@@ -49,6 +49,17 @@ const api = {
       ipcRenderer.invoke('stats:getDailySummary', startDate, endDate),
   },
 
+  /** 周期账单 */
+  recurring: {
+    getAll: (): Promise<any[]> => ipcRenderer.invoke('recurring:getAll'),
+    getById: (id: number): Promise<any> => ipcRenderer.invoke('recurring:getById', id),
+    add: (data: any): Promise<number> => ipcRenderer.invoke('recurring:add', data),
+    update: (id: number, data: any): Promise<void> => ipcRenderer.invoke('recurring:update', id, data),
+    delete: (id: number): Promise<void> => ipcRenderer.invoke('recurring:delete', id),
+    toggle: (id: number, enabled: boolean): Promise<void> => ipcRenderer.invoke('recurring:toggle', id, enabled),
+    nextDueDate: (rec: any): Promise<string | null> => ipcRenderer.invoke('recurring:nextDueDate', rec),
+  },
+
   /** 预算管理 */
   budgets: {
     get: (year: number, month: number): Promise<any> =>

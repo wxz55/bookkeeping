@@ -1,5 +1,5 @@
 // src/renderer/src/api/index.ts
-import type { Expense, ExpenseInput, CategorySummary, MonthlySummary, DailySummary, Budget } from '../types'
+import type { Expense, ExpenseInput, CategorySummary, MonthlySummary, DailySummary, Budget, RecurringExpense } from '../types'
 
 /** 将数据库行格式转为 Expense 类型 */
 function toExpense(row: any): Expense {
@@ -85,5 +85,56 @@ export const budgetApi = {
   /** 获取默认预算（最近一次设定的金额） */
   async getDefault(): Promise<number | null> {
     return window.api.budgets.getDefault()
+  }
+}
+
+export const recurringApi = {
+  /** 获取所有周期账单 */
+  async getAll(): Promise<RecurringExpense[]> {
+    return window.api.recurring.getAll()
+  },
+
+  /** 根据 ID 获取单条 */
+  async getById(id: number): Promise<RecurringExpense | null> {
+    return window.api.recurring.getById(id)
+  },
+
+  /** 新增周期账单 */
+  async add(data: {
+    amount: number
+    category: string
+    subcategory: string
+    cycle: 'monthly' | 'quarterly' | 'yearly'
+    day_of_cycle: number
+    note?: string
+  }): Promise<number> {
+    return window.api.recurring.add(data)
+  },
+
+  /** 更新周期账单 */
+  async update(id: number, data: {
+    amount: number
+    category: string
+    subcategory: string
+    cycle: 'monthly' | 'quarterly' | 'yearly'
+    day_of_cycle: number
+    note?: string
+  }): Promise<void> {
+    return window.api.recurring.update(id, data)
+  },
+
+  /** 删除周期账单 */
+  async delete(id: number): Promise<void> {
+    return window.api.recurring.delete(id)
+  },
+
+  /** 切换启用状态 */
+  async toggle(id: number, enabled: boolean): Promise<void> {
+    return window.api.recurring.toggle(id, enabled)
+  },
+
+  /** 计算下次到期日 */
+  async nextDueDate(rec: RecurringExpense): Promise<string | null> {
+    return window.api.recurring.nextDueDate(rec)
   }
 }

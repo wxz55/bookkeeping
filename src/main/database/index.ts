@@ -5,6 +5,18 @@ import { app } from 'electron'
 
 let db: Database.Database | null = null
 
+/** 迁移：为已有表补加列（忽略已存在的列） */
+function migrateRecurringColumns(database: Database.Database): void {
+  const cols = database.pragma('table_info(recurring_expenses)') as Array<{ name: string }>
+  const names = new Set(cols.map(c => c.name))
+  if (!names.has('created_at')) {
+    database.exec("ALTER TABLE recurring_expenses ADD COLUMN created_at TEXT DEFAULT (datetime('now', 'localtime'))")
+  }
+  if (!names.has('last_generated_date')) {
+    database.exec('ALTER TABLE recurring_expenses ADD COLUMN last_generated_date TEXT')
+  }
+}
+
 /** 获取用户数据目录下的数据库路径 */
 function getDbPath(): string {
   const userDataPath = app.getPath('userData')
@@ -50,9 +62,14 @@ export function getDb(): Database.Database {
       cycle TEXT NOT NULL CHECK(cycle IN ('monthly', 'quarterly', 'yearly')),
       day_of_cycle INTEGER NOT NULL,
       enabled INTEGER DEFAULT 1,
-      note TEXT DEFAULT ''
+      note TEXT DEFAULT '',
+      created_at TEXT DEFAULT (datetime('now', 'localtime')),
+      last_generated_date TEXT
     );
   `)
+
+  // 迁移：为已有 recurring_expenses 表补加列
+  migrateRecurringColumns(db)
 
   return db
 }

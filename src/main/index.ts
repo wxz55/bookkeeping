@@ -16,6 +16,16 @@ import {
   getDailySummary
 } from './database/stats'
 import { getBudget, setBudget, getAllBudgets, getDefaultBudget } from './database/budgets'
+import {
+  getAllRecurring,
+  getRecurringById,
+  addRecurring,
+  updateRecurring,
+  deleteRecurring,
+  toggleRecurring,
+  generateDueExpenses,
+  calculateNextDueDate
+} from './database/recurring'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -74,6 +84,15 @@ function registerIpcHandlers(): void {
   ipcMain.handle('budgets:getAll', () => getAllBudgets())
   ipcMain.handle('budgets:getDefault', () => getDefaultBudget() ?? null)
 
+  // 周期账单
+  ipcMain.handle('recurring:getAll', () => getAllRecurring())
+  ipcMain.handle('recurring:getById', (_event, id: number) => getRecurringById(id) ?? null)
+  ipcMain.handle('recurring:add', (_event, data) => addRecurring(data))
+  ipcMain.handle('recurring:update', (_event, id: number, data) => updateRecurring(id, data))
+  ipcMain.handle('recurring:delete', (_event, id: number) => deleteRecurring(id))
+  ipcMain.handle('recurring:toggle', (_event, id: number, enabled: boolean) => toggleRecurring(id, enabled))
+  ipcMain.handle('recurring:nextDueDate', (_event, rec) => calculateNextDueDate(rec, rec.last_generated_date || rec.created_at?.split(' ')[0] || new Date().toISOString().split('T')[0]))
+
   // 分类 — 暂时返回前端常量，后续会从数据库读取（支持自定义）
   ipcMain.handle('categories:getAll', () => {
     return []
@@ -84,6 +103,8 @@ function registerIpcHandlers(): void {
 
 app.whenReady().then(() => {
   registerIpcHandlers()
+  // 启动时补录到期的周期账单
+  generateDueExpenses()
   createWindow()
 
   app.on('activate', () => {
