@@ -69,6 +69,16 @@ const api = {
     getAll: (): Promise<any[]> => ipcRenderer.invoke('budgets:getAll'),
     getDefault: (): Promise<number | null> => ipcRenderer.invoke('budgets:getDefault'),
   },
+
+  /** 设置 */
+  settings: {
+    exportData: (options: {
+      format: 'xlsx' | 'csv'
+      startDate?: string
+      endDate?: string
+    }): Promise<{ success: boolean; filePath?: string; error?: string }> =>
+      ipcRenderer.invoke('settings:export', options),
+  },
 }
 
 contextBridge.exposeInMainWorld('api', api)

@@ -76,6 +76,14 @@ export function getExpensesByMonth(year: number, month: number): ExpenseRow[] {
   ).all(`${prefix}%`) as ExpenseRow[]
 }
 
+/** 按日期范围获取记账记录（含起止日） */
+export function getExpensesByDateRange(startDate: string, endDate: string): ExpenseRow[] {
+  const db = getDb()
+  return db.prepare(
+    'SELECT * FROM expenses WHERE date >= ? AND date <= ? ORDER BY date DESC, id DESC'
+  ).all(startDate, endDate) as ExpenseRow[]
+}
+
 /** 获取指定月份的总支出 */
 export function getMonthTotal(year: number, month: number): number {
   const db = getDb()

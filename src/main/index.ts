@@ -1,6 +1,8 @@
 // src/main/index.ts
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import path from 'path'
+import fs from 'fs'
+import * as XLSX from 'xlsx'
 import {
   addExpense,
   getAllExpenses,
@@ -8,7 +10,8 @@ import {
   updateExpense,
   deleteExpense,
   getExpensesByMonth,
-  getMonthTotal
+  getMonthTotal,
+  getExpensesByDateRange
 } from './database/expenses'
 import {
   getCategorySummary,
@@ -96,6 +99,76 @@ function registerIpcHandlers(): void {
   // 分类 — 暂时返回前端常量，后续会从数据库读取（支持自定义）
   ipcMain.handle('categories:getAll', () => {
     return []
+  })
+
+  // 设置 — 数据导出
+  ipcMain.handle('settings:export', async (_event, options: {
+    format: 'xlsx' | 'csv'
+    startDate?: string
+    endDate?: string
+  }) => {
+    try {
+      // 1. 查询数据
+      const rows = options.startDate && options.endDate
+        ? getExpensesByDateRange(options.startDate, options.endDate)
+        : getAllExpenses()
+
+      if (rows.length === 0) {
+        return { success: false, error: '没有可导出的数据' }
+      }
+
+      // 2. 整理导出字段
+      const data = rows.map(r => ({
+        '日期': r.date,
+        '金额': r.amount,
+        '一级分类': r.category,
+        '二级分类': r.subcategory,
+        '备注': r.note || '',
+        '周期生成': r.is_recurring ? '是' : '否'
+      }))
+
+      // 3. 弹出保存对话框
+      const ext = options.format === 'csv' ? 'csv' : 'xlsx'
+      const filters = options.format === 'csv'
+        ? [{ name: 'CSV 文件', extensions: ['csv'] }]
+        : [{ name: 'Excel 文件', extensions: ['xlsx'] }]
+
+      const result = await dialog.showSaveDialog(mainWindow!, {
+        title: '导出账单数据',
+        defaultPath: `记账数据_${new Date().toISOString().split('T')[0]}.${ext}`,
+        filters
+      })
+
+      if (result.canceled || !result.filePath) {
+        return { success: false, error: '已取消' }
+      }
+
+      // 4. 写入文件
+      if (options.format === 'csv') {
+        const ws = XLSX.utils.json_to_sheet(data)
+        const csv = XLSX.utils.sheet_to_csv(ws)
+        fs.writeFileSync(result.filePath, '﻿' + csv, 'utf-8') // BOM 头让 Excel 正确识别中文
+      } else {
+        const wb = XLSX.utils.book_new()
+        const ws = XLSX.utils.json_to_sheet(data)
+        // 设置列宽
+        ws['!cols'] = [
+          { wch: 12 },  // 日期
+          { wch: 10 },  // 金额
+          { wch: 10 },  // 一级分类
+          { wch: 10 },  // 二级分类
+          { wch: 30 },  // 备注
+          { wch: 8 },   // 周期生成
+        ]
+        XLSX.utils.book_append_sheet(wb, ws, '账单数据')
+        XLSX.writeFile(wb, result.filePath)
+      }
+
+      return { success: true, filePath: result.filePath }
+    } catch (err: any) {
+      console.error('导出失败:', err)
+      return { success: false, error: err.message || '导出失败' }
+    }
   })
 }
 

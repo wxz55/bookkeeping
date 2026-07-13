@@ -46,5 +46,12 @@ interface Window {
       toggle: (id: number, enabled: boolean) => Promise<void>
       nextDueDate: (rec: any) => Promise<string | null>
     }
+    settings: {
+      exportData: (options: {
+        format: 'xlsx' | 'csv'
+        startDate?: string
+        endDate?: string
+      }) => Promise<{ success: boolean; filePath?: string; error?: string }>
+    }
   }
 }

@@ -138,3 +138,14 @@ export const recurringApi = {
     return window.api.recurring.nextDueDate(rec)
   }
 }
+
+export const settingsApi = {
+  /** 导出数据到 Excel 或 CSV 文件 */
+  async exportData(options: {
+    format: 'xlsx' | 'csv'
+    startDate?: string
+    endDate?: string
+  }): Promise<{ success: boolean; filePath?: string; error?: string }> {
+    return window.api.settings.exportData(options)
+  }
+}
