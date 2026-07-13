@@ -1,5 +1,5 @@
 // src/renderer/src/api/index.ts
-import type { Expense, ExpenseInput, CategorySummary, MonthlySummary, DailySummary } from '../types'
+import type { Expense, ExpenseInput, CategorySummary, MonthlySummary, DailySummary, Budget } from '../types'
 
 /** 将数据库行格式转为 Expense 类型 */
 function toExpense(row: any): Expense {
@@ -63,5 +63,27 @@ export const statsApi = {
   /** 按天汇总指定日期范围的支出 */
   async getDailySummary(startDate: string, endDate: string): Promise<DailySummary[]> {
     return window.api.stats.getDailySummary(startDate, endDate)
+  }
+}
+
+export const budgetApi = {
+  /** 获取某月的预算 */
+  async get(year: number, month: number): Promise<Budget | null> {
+    return window.api.budgets.get(year, month)
+  },
+
+  /** 设置某月的预算 */
+  async set(year: number, month: number, amount: number): Promise<void> {
+    return window.api.budgets.set(year, month, amount)
+  },
+
+  /** 获取所有预算记录 */
+  async getAll(): Promise<Budget[]> {
+    return window.api.budgets.getAll()
+  },
+
+  /** 获取默认预算（最近一次设定的金额） */
+  async getDefault(): Promise<number | null> {
+    return window.api.budgets.getDefault()
   }
 }

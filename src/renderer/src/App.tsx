@@ -8,6 +8,7 @@ import AddExpense from './pages/AddExpense'
 import ExpenseList from './pages/ExpenseList'
 import Stats from './pages/Stats'
 import CalendarPage from './pages/CalendarPage'
+import BudgetPage from './pages/BudgetPage'
 import './styles/global.css'
 
 export default function App(): JSX.Element {
@@ -21,6 +22,7 @@ export default function App(): JSX.Element {
             <Route path="/list" element={<ExpenseList />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/budget" element={<BudgetPage />} />
           </Route>
         </Routes>
       </MemoryRouter>

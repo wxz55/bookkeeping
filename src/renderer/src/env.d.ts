@@ -31,5 +31,11 @@ interface Window {
       getMonthlySummary: (startDate: string, endDate: string) => Promise<any[]>
       getDailySummary: (startDate: string, endDate: string) => Promise<any[]>
     }
+    budgets: {
+      get: (year: number, month: number) => Promise<any>
+      set: (year: number, month: number, amount: number) => Promise<void>
+      getAll: () => Promise<any[]>
+      getDefault: () => Promise<number | null>
+    }
   }
 }

@@ -48,6 +48,16 @@ const api = {
     getDailySummary: (startDate: string, endDate: string): Promise<any[]> =>
       ipcRenderer.invoke('stats:getDailySummary', startDate, endDate),
   },
+
+  /** 预算管理 */
+  budgets: {
+    get: (year: number, month: number): Promise<any> =>
+      ipcRenderer.invoke('budgets:get', year, month),
+    set: (year: number, month: number, amount: number): Promise<void> =>
+      ipcRenderer.invoke('budgets:set', year, month, amount),
+    getAll: (): Promise<any[]> => ipcRenderer.invoke('budgets:getAll'),
+    getDefault: (): Promise<number | null> => ipcRenderer.invoke('budgets:getDefault'),
+  },
 }
 
 contextBridge.exposeInMainWorld('api', api)

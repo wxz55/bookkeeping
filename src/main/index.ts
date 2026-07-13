@@ -15,6 +15,7 @@ import {
   getMonthlySummary,
   getDailySummary
 } from './database/stats'
+import { getBudget, setBudget, getAllBudgets, getDefaultBudget } from './database/budgets'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -62,6 +63,16 @@ function registerIpcHandlers(): void {
   ipcMain.handle('stats:getDailySummary', (_event, startDate, endDate) =>
     getDailySummary(startDate, endDate)
   )
+
+  // 预算
+  ipcMain.handle('budgets:get', (_event, year: number, month: number) =>
+    getBudget(year, month) ?? null
+  )
+  ipcMain.handle('budgets:set', (_event, year: number, month: number, amount: number) => {
+    setBudget(year, month, amount)
+  })
+  ipcMain.handle('budgets:getAll', () => getAllBudgets())
+  ipcMain.handle('budgets:getDefault', () => getDefaultBudget() ?? null)
 
   // 分类 — 暂时返回前端常量，后续会从数据库读取（支持自定义）
   ipcMain.handle('categories:getAll', () => {
