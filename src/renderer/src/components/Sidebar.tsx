@@ -17,7 +17,7 @@ const menuItems = [
   { key: '/add', icon: <EditOutlined />, label: '记一笔' },
   { key: '/list', icon: <UnorderedListOutlined />, label: '账单列表' },
   { key: '/stats', icon: <PieChartOutlined />, label: '统计分析' },
-  { key: '/calendar', icon: <CalendarOutlined />, label: '消费日历', disabled: true },
+  { key: '/calendar', icon: <CalendarOutlined />, label: '消费日历' },
   { key: '/budget', icon: <DollarOutlined />, label: '预算管理', disabled: true },
   { key: '/recurring', icon: <SyncOutlined />, label: '周期账单', disabled: true },
   { key: '/settings', icon: <SettingOutlined />, label: '设置', disabled: true }
