@@ -9,7 +9,8 @@ import {
   CalendarOutlined,
   DollarOutlined,
   SyncOutlined,
-  SettingOutlined
+  SettingOutlined,
+  BugOutlined
 } from '@ant-design/icons'
 
 const menuItems = [
@@ -20,6 +21,7 @@ const menuItems = [
   { key: '/calendar', icon: <CalendarOutlined />, label: '消费日历' },
   { key: '/budget', icon: <DollarOutlined />, label: '预算管理' },
   { key: '/recurring', icon: <SyncOutlined />, label: '周期账单' },
+  { key: '/snake', icon: <BugOutlined />, label: '贪吃蛇' },
   { key: '/settings', icon: <SettingOutlined />, label: '设置' }
 ]
 
